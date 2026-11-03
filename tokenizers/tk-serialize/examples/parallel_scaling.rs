@@ -18,7 +18,7 @@ use std::hint::black_box;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 
-use tk_encode::parallelism::set_num_threads;
+use tk_encode::parallelism::set_max_threads;
 use tk_encode::pipeline::{EncodeOptions, Inputs, PipelineTokenizer};
 
 const DATA: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../data");
@@ -271,7 +271,7 @@ fn main() {
                 let bytes: usize = docs.iter().map(String::len).sum();
                 let mut baseline: Option<(f64, Digest)> = None;
                 for &threads in &args.threads {
-                    set_num_threads(threads);
+                    set_max_threads(threads);
                     // also the warm-up: pool rebuild + per-thread scratch
                     let digest = digest(&tokenizer, &docs, &options);
                     let mut times = Vec::new();
@@ -304,5 +304,5 @@ fn main() {
             }
         }
     }
-    set_num_threads(0);
+    set_max_threads(0);
 }
